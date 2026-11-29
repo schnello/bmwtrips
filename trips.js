@@ -1021,15 +1021,15 @@ const batteryDirection =
     card.innerHTML = `
         <div class="trip-main">
             <div class="route">
-                <div class="stop">
+                <div class="stop stop-start">
                     <span class="stop-time">${startTime}</span>
                     <span class="dot dot-start"></span>
-                    <span class="location-name" title="${startLocation}">${escapeHtml(compactPlace(locationFor(trip, "start")))}</span>
+                    <span class="location-name" title="${startLocation}"><em class="stop-tag">von</em>${escapeHtml(compactPlace(locationFor(trip, "start")))}</span>
                 </div>
-                <div class="stop">
+                <div class="stop stop-end">
                     <span class="stop-time">${endTime}</span>
                     <span class="dot"></span>
-                    <span class="location-name" title="${endLocation}">${escapeHtml(compactPlace(locationFor(trip, "end")))}</span>
+                    <span class="location-name" title="${endLocation}"><em class="stop-tag">nach</em>${escapeHtml(compactPlace(locationFor(trip, "end")))}</span>
                 </div>
             </div>
             <div class="distance">

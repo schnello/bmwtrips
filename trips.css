@@ -271,6 +271,38 @@ body {
 }
 
 
+/* Start/Ziel auf einen Blick: Kennzeichnung „von“/„nach“, Ziel hervorgehoben, Pfeil am Linienende */
+.stop-tag {
+    display: inline-block;
+    min-width: 34px;
+    margin-right: 4px;
+    font-size: 0.62rem;
+    font-weight: 600;
+    font-style: normal;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.stop-start .location-name {
+    font-weight: 400;
+    color: var(--muted);
+}
+
+.stop-end .location-name {
+    font-weight: 600;
+}
+
+.route::after {
+    content: "";
+    position: absolute;
+    left: 52px;
+    bottom: 18px;
+    border-left: 3.5px solid transparent;
+    border-right: 3.5px solid transparent;
+    border-top: 5px solid var(--sky-blue);
+}
+
 /* =====================================================
    DISTANZ / ENERGIE RECHTS
    ===================================================== */
@@ -559,6 +591,15 @@ body {
 
     .route::before {
         left: 49px;
+    }
+
+    /* Namen brechen um, der Ziel-Punkt sitzt dann oben: Pfeil weglassen, „von/nach“ reicht */
+    .route::after {
+        display: none;
+    }
+
+    .stop-tag {
+        min-width: 30px;
     }
 
     /* auf dem Handy gibt es keinen Tooltip: lieber umbrechen als abschneiden */
